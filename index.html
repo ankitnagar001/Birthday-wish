@@ -1,0 +1,921 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Only For You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:#090716;
+ color:white;
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background:
+ radial-gradient(at 20% 20%,#7b285c66,transparent 50%),
+ radial-gradient(at 80% 80%,#49317b77,transparent 50%),
+ #090716;
+}
+
+#stars{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+}
+
+.star{
+ position:absolute;
+ background:white;
+ border-radius:50%;
+ animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{to{opacity:.15}}
+
+.screen{
+ min-height:100svh;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:75px 20px 30px;
+}
+
+.screen.active{
+ display:flex;
+ animation:show .8s;
+}
+
+@keyframes show{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:none}
+}
+
+.box{
+ width:100%;
+ max-width:510px;
+}
+
+.tag{
+ letter-spacing:4px;
+ color:#efa5d0;
+ font-size:10px;
+}
+
+h1,h2{font-family:'Playfair Display',serif}
+
+h1{
+ font-size:clamp(43px,11vw,72px);
+ line-height:1.12;
+ margin:22px 0;
+}
+
+h2{
+ font-size:34px;
+ margin:20px 0;
+}
+
+.script{
+ font-family:'Great Vibes',cursive;
+ font-size:55px;
+ color:#ff9ac7;
+}
+
+.grad{
+ background:linear-gradient(120deg,#fff,#ff9ac7,#b9a1ff);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+p{
+ font-size:14px;
+ color:#c9bfd8;
+ line-height:1.9;
+}
+
+.heart{
+ font-size:90px;
+ display:block;
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.13)}
+}
+
+.btn{
+ border:0;
+ border-radius:50px;
+ padding:16px 30px;
+ margin:22px 4px;
+ background:linear-gradient(110deg,#ed64a4,#8e6ce9);
+ color:white;
+ font-weight:700;
+ letter-spacing:1px;
+ cursor:pointer;
+ box-shadow:0 5px 30px #ed64a455;
+}
+
+.card{
+ background:#ffffff0c;
+ border:1px solid #ffffff25;
+ border-radius:24px;
+ padding:25px;
+ margin:22px 0;
+ backdrop-filter:blur(15px);
+}
+
+.cake{
+ font-size:105px;
+ animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+ 50%{transform:translateY(-12px)}
+}
+
+/* BIRTHDAY DATE */
+
+.birthday-date{
+ margin:22px auto;
+ padding:22px 12px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ background:linear-gradient(135deg,#ed64a433,#8e6ce944);
+ border:1px solid #ff9ac766;
+ border-radius:24px;
+ box-shadow:0 0 35px #ed64a433;
+}
+
+.date-number{
+ font-family:'Playfair Display',serif;
+ font-size:105px;
+ font-weight:700;
+ line-height:1;
+ background:linear-gradient(120deg,#fff,#ff9ac7);
+ background-clip:text;
+ -webkit-background-clip:text;
+ color:transparent;
+}
+
+.date-month{
+ font-size:27px;
+ letter-spacing:8px;
+ font-weight:700;
+ color:#ffacd4;
+}
+
+.date-year{
+ font-size:10px;
+ letter-spacing:3px;
+ margin-top:12px;
+ color:white;
+}
+
+/* COUNTDOWN */
+
+.countdown-card{
+ margin:20px 0;
+ padding:20px 10px;
+ background:#ffffff0c;
+ border:1px solid #ffffff25;
+ border-radius:20px;
+}
+
+.countdown-card>p{
+ font-size:10px;
+ letter-spacing:3px;
+ color:#ffacd4;
+ margin-bottom:15px;
+}
+
+#countdown{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+}
+
+#countdown div{
+ background:#ffffff12;
+ border-radius:12px;
+ padding:13px 3px;
+}
+
+#countdown strong{
+ display:block;
+ font-size:clamp(21px,6vw,30px);
+ color:#fff;
+ font-family:'Playfair Display',serif;
+}
+
+#countdown small{
+ font-size:9px;
+ color:#ffacd4;
+ letter-spacing:1px;
+}
+
+/* GIFTS */
+
+.gifts{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+
+.gift{
+ padding:22px 4px;
+ background:#ffffff0c;
+ border:1px solid #ffffff24;
+ border-radius:18px;
+ font-size:40px;
+ cursor:pointer;
+}
+
+.gift:active{transform:scale(.9)}
+
+.gift small{
+ display:block;
+ font-size:10px;
+ color:#eeb6d9;
+ margin-top:10px;
+}
+
+.letter{
+ font-family:'Playfair Display',serif;
+ text-align:left;
+ white-space:pre-line;
+ line-height:2;
+ color:#f8ddeb;
+}
+
+.hidden{display:none}
+
+footer{
+ font-size:10px;
+ letter-spacing:2px;
+ color:#8c7d9e;
+ margin-top:25px;
+}
+
+/* MUSIC ICON */
+
+.music-control{
+ position:fixed;
+ top:17px;
+ right:17px;
+ z-index:100;
+ width:44px;
+ height:44px;
+ border-radius:50%;
+ border:1px solid #ff9ac7;
+ background:linear-gradient(135deg,#ed64a455,#8e6ce955);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ box-shadow:0 0 20px #ed64a455;
+ backdrop-filter:blur(10px);
+}
+
+.music-control svg{
+ width:21px;
+ height:21px;
+ fill:none;
+ stroke:currentColor;
+ stroke-width:2;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+}
+
+.music-control:active{transform:scale(.9)}
+
+#confetti{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:20;
+}
+
+@media(max-width:380px){
+ .date-number{font-size:85px}
+ .date-month{font-size:21px;letter-spacing:6px}
+ .gifts{gap:7px}
+ .gift{padding:18px 3px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<canvas id="confetti"></canvas>
+
+<!-- LOCAL MP3 -->
+<audio id="birthdaySong" autoplay loop preload="auto">
+ <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC ICON -->
+<button class="music-control"
+id="musicControl"
+onclick="toggleMusic(event)"
+aria-label="Mute or unmute music"
+title="Mute / Unmute Music">
+
+ <svg id="musicIcon" viewBox="0 0 24 24">
+  <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+  <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+  <path d="M19 5a10 10 0 0 1 0 14"/>
+ </svg>
+
+</button>
+
+
+<!-- INTRO -->
+
+<section class="screen active" id="one">
+<div class="box">
+
+<div class="tag">✦ A LITTLE SURPRISE FOR YOU ✦</div>
+
+<div class="birthday-date">
+ <span class="date-number">29</span>
+ <span class="date-month">NOVEMBER</span>
+ <span class="date-year">A DAY TO REMEMBER ❤️</span>
+</div>
+
+<div class="countdown-card">
+ <p>✦ THE CELEBRATION BEGINS IN ✦</p>
+
+ <div id="countdown">
+  <div><strong id="days">00</strong><small>DAYS</small></div>
+  <div><strong id="hours">00</strong><small>HOURS</small></div>
+  <div><strong id="minutes">00</strong><small>MINUTES</small></div>
+  <div><strong id="seconds">00</strong><small>SECONDS</small></div>
+ </div>
+</div>
+
+<span class="heart">💗</span>
+
+<p class="script">Someone special...</p>
+
+<h1 class="grad">This Day Is<br>All About You</h1>
+
+<p>
+I've made something special for you.<br>
+But first, promise me you'll smile. 🥹
+</p>
+
+<button class="btn" onclick="next(2)">
+OPEN YOUR SURPRISE ✨
+</button>
+
+<footer>MADE WITH LOVE · 29 NOVEMBER</footer>
+
+</div>
+</section>
+
+
+<!-- SECOND -->
+
+<section class="screen" id="two">
+<div class="box">
+
+<div class="tag">✦ JUST ONE LITTLE THING ✦</div>
+
+<span class="heart">🦋</span>
+
+<p class="script">Before anything else...</p>
+
+<h1 class="grad">You Are<br>Truly Special</h1>
+
+<p>
+Some people don't even realize how beautiful their presence is.
+And you are one of them. ❤️
+</p>
+
+<button class="btn" onclick="next(3)">
+THERE'S MORE FOR YOU 💌
+</button>
+
+</div>
+</section>
+
+
+<!-- CAKE -->
+
+<section class="screen" id="three">
+<div class="box">
+
+<div class="tag">✦ THE MOMENT WE WAITED FOR ✦</div>
+
+<div class="cake">🎂</div>
+
+<p class="script">It's your special day!</p>
+
+<h1 class="grad">HAPPY<br>BIRTHDAY!</h1>
+
+<h2 style="color:#ffd7e9">Beautiful Soul 🌷</h2>
+
+<div class="birthday-date">
+ <span class="date-number">29</span>
+ <span class="date-month">NOVEMBER</span>
+ <span class="date-year">YOUR SPECIAL DAY ❤️</span>
+</div>
+
+<p>
+29 November · A day the world became a little more beautiful.
+</p>
+
+<button class="btn" onclick="next(4);burst()">
+MAKE A WISH 🎉
+</button>
+
+</div>
+</section>
+
+
+<!-- LETTER -->
+
+<section class="screen" id="four">
+<div class="box">
+
+<div class="tag">✦ A LITTLE SOMETHING FROM MY HEART ✦</div>
+
+<h2 class="grad">A Letter For You</h2>
+
+<div class="card">
+ <div style="font-size:48px;margin-bottom:15px">💌</div>
+ <div class="letter" id="letter"></div>
+</div>
+
+<button class="btn" onclick="next(5)">
+ONE LAST SURPRISE 🎁
+</button>
+
+</div>
+</section>
+
+
+<!-- GIFTS -->
+
+<section class="screen" id="five">
+<div class="box">
+
+<div class="tag">✦ LITTLE BOXES OF HAPPINESS ✦</div>
+
+<h2 class="grad">Choose Your Magic</h2>
+
+<p>Tap each gift to discover a little wish. ❤️</p>
+
+<div class="gifts" style="margin:30px 0">
+
+<div class="gift" onclick="openGift(0)">
+🎀<small>Gift 1</small>
+</div>
+
+<div class="gift" onclick="openGift(1)">
+🎁<small>Gift 2</small>
+</div>
+
+<div class="gift" onclick="openGift(2)">
+💝<small>Gift 3</small>
+</div>
+
+</div>
+
+<div class="card">
+<p id="giftText">Three little surprises are waiting...</p>
+</div>
+
+<button class="btn hidden" id="end" onclick="next(6);burst()">
+FINAL MESSAGE ❤️
+</button>
+
+</div>
+</section>
+
+
+<!-- FINAL -->
+
+<section class="screen" id="six">
+<div class="box">
+
+<div class="tag">✦ JUST FOR YOU ✦</div>
+
+<span class="heart">💖</span>
+
+<p class="script">Never stop shining</p>
+
+<h1 class="grad">You Deserve<br>All The Magic!</h1>
+
+<div class="card">
+<p style="font-size:16px;color:#ffe1ee">
+
+May your life be filled with endless happiness, beautiful memories, genuine smiles and dreams that come true.
+
+<br><br>
+
+Keep smiling. Keep shining. And always remember how special you are. 🌸
+
+<br><br>
+
+<strong>HAPPY BIRTHDAY! ❤️</strong>
+
+</p>
+</div>
+
+<p>Made with love, just for you. ✨</p>
+
+<footer>29 · 11 · FOREVER SPECIAL</footer>
+
+</div>
+</section>
+
+
+<script>
+
+// ==================================
+// EDIT YOUR DETAILS
+// ==================================
+
+const herName = "Beautiful";
+const yourName = "Your Secret Well-Wisher";
+
+
+// ==================================
+// STARS
+// ==================================
+
+for(let i=0;i<110;i++){
+
+ let s=document.createElement('i');
+
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.width=s.style.height=(Math.random()*3+1)+'px';
+ s.style.animationDelay=Math.random()*3+'s';
+
+ document.getElementById('stars').appendChild(s);
+}
+
+
+// ==================================
+// SCREEN NAVIGATION
+// ==================================
+
+function next(n){
+
+ document.querySelectorAll('.screen').forEach(x=>{
+  x.classList.remove('active');
+ });
+
+ document.getElementById(
+  ['','one','two','three','four','five','six'][n]
+ ).classList.add('active');
+
+ window.scrollTo(0,0);
+
+ if(n===4) typeLetter();
+}
+
+
+// ==================================
+// COUNTDOWN - 29 NOVEMBER
+// ==================================
+
+function updateCountdown(){
+
+ const now = new Date();
+
+ let birthday = new Date(
+  now.getFullYear(),10,29,0,0,0
+ );
+
+ if(now >= birthday){
+  birthday = new Date(
+   now.getFullYear()+1,10,29,0,0,0
+  );
+ }
+
+ const diff = birthday-now;
+
+ const d = Math.floor(diff/86400000);
+ const h = Math.floor((diff%86400000)/3600000);
+ const m = Math.floor((diff%3600000)/60000);
+ const s = Math.floor((diff%60000)/1000);
+
+ document.getElementById('days').textContent=
+  String(d).padStart(2,'0');
+
+ document.getElementById('hours').textContent=
+  String(h).padStart(2,'0');
+
+ document.getElementById('minutes').textContent=
+  String(m).padStart(2,'0');
+
+ document.getElementById('seconds').textContent=
+  String(s).padStart(2,'0');
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+
+// ==================================
+// LETTER TYPING
+// ==================================
+
+const words=`Dear ${herName},
+
+A very very HAPPY BIRTHDAY! ❤️
+
+I hope this day brings you a million reasons to smile.
+
+You deserve every beautiful thing this world has to offer. May your dreams become reality, your heart always stay happy, and your life be filled with unforgettable memories.
+
+Never lose that beautiful smile of yours. Keep being the wonderful person you are.
+
+And remember, someone out here genuinely wishes nothing but the best for you.
+
+Have the most magical birthday ever! 🌷
+
+With lots of love,
+${yourName} ✨`;
+
+let typed=false;
+
+function typeLetter(){
+
+ if(typed)return;
+
+ typed=true;
+
+ let i=0;
+ let el=document.getElementById('letter');
+
+ function write(){
+
+  if(i<words.length){
+   el.textContent+=words[i++];
+   setTimeout(write,23);
+  }
+ }
+
+ write();
+}
+
+
+// ==================================
+// GIFTS
+// ==================================
+
+const gifts=[
+
+ "🌸 May your life bloom with happiness, always and forever!",
+
+ "🦋 May every dream you have find its way to you!",
+
+ "⭐ May you always have a thousand reasons to smile!"
+
+];
+
+let opened=[];
+
+function openGift(n){
+
+ if(opened.includes(n))return;
+
+ opened.push(n);
+
+ document.getElementById('giftText').textContent=gifts[n];
+
+ document.querySelectorAll('.gift')[n].style.opacity='.35';
+
+ if(opened.length===3){
+
+  document.getElementById('giftText').textContent=
+   "ALL THREE WISHES UNLOCKED! YOU ARE AMAZING! 💗";
+
+  document.getElementById('end').classList.remove('hidden');
+ }
+}
+
+
+// ==================================
+// CONFETTI
+// ==================================
+
+let canvas=document.getElementById('confetti');
+let ctx=canvas.getContext('2d');
+let pieces=[];
+
+function burst(){
+
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+
+ for(let i=0;i<140;i++){
+
+  pieces.push({
+
+   x:Math.random()*canvas.width,
+   y:-20-Math.random()*canvas.height*.5,
+   s:Math.random()*7+3,
+   v:Math.random()*4+2,
+
+   c:['#ff7eaf','#b89cff','#ffe5a3','#ffffff']
+   [Math.floor(Math.random()*4)]
+
+  });
+ }
+
+ let frames=0;
+
+ function draw(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  pieces.forEach(p=>{
+
+   ctx.fillStyle=p.c;
+   ctx.fillRect(p.x,p.y,p.s,p.s);
+
+   p.y+=p.v;
+   p.x+=Math.sin(p.y/30);
+
+  });
+
+  if(++frames<230){
+   requestAnimationFrame(draw);
+  }else{
+   pieces=[];
+  }
+ }
+
+ draw();
+}
+
+
+// ==================================
+// LOCAL MP3 MUSIC
+// ==================================
+
+const audio = document.getElementById('birthdaySong');
+const musicIcon = document.getElementById('musicIcon');
+
+let musicMuted = false;
+
+
+// MUSIC ICON
+
+function updateMusicIcon(){
+
+ if(audio.muted){
+
+  musicIcon.innerHTML=`
+   <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+   <path d="M23 9l-6 6"/>
+   <path d="M17 9l6 6"/>
+  `;
+
+ }else{
+
+  musicIcon.innerHTML=`
+   <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+   <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+   <path d="M19 5a10 10 0 0 1 0 14"/>
+  `;
+
+ }
+
+}
+
+
+// AUTOMATIC UNMUTED AUTOPLAY
+
+async function startMusic(){
+
+ audio.muted = false;
+ audio.volume = 0.8;
+
+ try{
+
+  await audio.play();
+
+  musicMuted = false;
+
+ }catch(error){
+
+  console.log("Browser blocked automatic audio:",error);
+
+ }
+
+ updateMusicIcon();
+}
+
+
+// MUSIC TOGGLE
+
+async function toggleMusic(event){
+
+ event.stopPropagation();
+
+ if(audio.paused){
+
+  audio.muted=false;
+  audio.volume=0.8;
+
+  try{
+
+   await audio.play();
+   musicMuted=false;
+
+  }catch(error){
+
+   console.log("Audio playback failed:",error);
+
+  }
+
+ }else{
+
+  audio.muted=!audio.muted;
+  musicMuted=audio.muted;
+
+ }
+
+ updateMusicIcon();
+}
+
+
+// FIRST USER INTERACTION
+// Browser may require a user gesture for sound.
+
+function firstInteraction(){
+
+ if(audio.paused){
+
+  audio.muted=false;
+  audio.volume=0.8;
+
+  audio.play().then(()=>{
+
+   musicMuted=false;
+   updateMusicIcon();
+
+  }).catch(error=>{
+
+   console.log("Audio needs user interaction:",error);
+
+  });
+
+ }else if(audio.muted){
+
+  audio.muted=false;
+  musicMuted=false;
+  updateMusicIcon();
+
+ }
+
+}
+
+document.addEventListener('click',firstInteraction,{once:true});
+document.addEventListener('touchstart',firstInteraction,{once:true});
+
+
+// START WHEN PAGE LOADS
+
+window.addEventListener('load',function(){
+
+ startMusic();
+
+});
+
+
+// ICON UPDATE
+
+audio.addEventListener('volumechange',updateMusicIcon);
+audio.addEventListener('play',updateMusicIcon);
+audio.addEventListener('pause',updateMusicIcon);
+
+</script>
+
+</body>
+</html>
